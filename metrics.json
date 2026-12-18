@@ -1,0 +1,22 @@
+{
+  "model_name": "LogisticRegression",
+  "test_accuracy": 0.9250197316495659,
+  "cv_mean_accuracy": 0.8999561908211009,
+  "cv_std_accuracy": 0.011265955898964394,
+  "confusion_matrix": [
+    [
+      581,
+      53
+    ],
+    [
+      42,
+      591
+    ]
+  ],
+  "labels": {
+    "0": "REAL",
+    "1": "FAKE"
+  },
+  "n_train_samples": 5068,
+  "n_test_samples": 1267
+}

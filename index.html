@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Fake News Detection Lab</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Spectral:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header class="masthead">
+  <div class="masthead__row">
+    <div class="masthead__brand">
+      <span class="masthead__mark">⌘</span>
+      <div>
+        <div class="masthead__title"> AI Fake&nbsp;News Detection Lab 
+        <div class="masthead__eyebrow">
+      </div>
+    </div>
+    <div class="masthead__status" id="modelStatus">
+      <span class="dot" id="statusDot"></span>
+      <span id="statusText">Checking model…</span>
+    </div>
+  </div>
+</header>
+
+<main class="desk">
+
+  <section class="intake">
+    <div class="tab">EXHIBIT A — SUBMITTED TEXT</div>
+    <div class="intake__card">
+      <label class="intake__label" for="articleInput">Paste a headline, article, or social post to examine</label>
+      <textarea id="articleInput" placeholder="e.g. &quot;Scientists confirm coffee cures common cold overnight, doctors stunned&quot;"></textarea>
+      <div class="intake__row">
+        <span class="wordcount" id="wordCount">0 words</span>
+        <div class="intake__buttons">
+          <button class="btn btn--ghost" id="sampleBtn" type="button">Try a sample</button>
+          <button class="btn btn--primary" id="analyzeBtn" type="button">Run Analysis →</button>
+        </div>
+      </div>
+      <p class="error" id="errorMsg"></p>
+    </div>
+
+    <div class="tab tab--muted">CASE FILE — MODEL PERFORMANCE</div>
+    <div class="stats__card" id="statsCard">
+      <div class="stats__grid" id="statsGrid">
+        <div class="stat"><div class="stat__value">—</div><div class="stat__label">Test Accuracy</div></div>
+        <div class="stat"><div class="stat__value">—</div><div class="stat__label">Cross-Val Accuracy</div></div>
+        <div class="stat"><div class="stat__value">—</div><div class="stat__label">Model</div></div>
+        <div class="stat"><div class="stat__value">—</div><div class="stat__label">Training Articles</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="verdict-zone">
+    <div class="tab">EXHIBIT B — VERDICT</div>
+
+    <div class="verdict__card" id="verdictCard">
+      <div class="verdict__placeholder" id="verdictPlaceholder">
+        <div class="placeholder__glyph">🔍</div>
+        <p>Submit an article for the model to examine.<br>The verdict, confidence, and flagged language will appear here.</p>
+      </div>
+
+      <div class="verdict__result" id="verdictResult" hidden>
+        <div class="stamp" id="stamp">
+          <span id="stampText">REAL</span>
+        </div>
+
+        <div class="confidence">
+          <div class="confidence__row">
+            <span>Confidence</span>
+            <span id="confidenceValue">0%</span>
+          </div>
+          <div class="confidence__track">
+            <div class="confidence__fill" id="confidenceFill"></div>
+          </div>
+        </div>
+
+        <div class="signals">
+          <div class="signals__col">
+            <div class="signals__heading signals__heading--fake">↑ Language flagged as sensational</div>
+            <div class="chips" id="chipsFake"></div>
+          </div>
+          <div class="signals__col">
+            <div class="signals__heading signals__heading--real">↑ Language consistent with reporting</div>
+            <div class="chips" id="chipsReal"></div>
+          </div>
+        </div>
+
+        <p class="disclaimer" id="disclaimerText"></p>
+      </div>
+
+      <div class="verdict__loading" id="verdictLoading" hidden>
+        <div class="spinner"></div>
+        <p>Running text through the classifier…</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p> Fake News Detection (AI + Web) · TF‑IDF & Linear Classification </p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
