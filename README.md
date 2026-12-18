@@ -1,7 +1,6 @@
-<<<<<<< HEAD
-# AI-Power-Fake-News-Detection-System
+
+# Fake-News-Detection-System
 =======
-# TRUTH DESK — AI-Based Fake News Detection (Final Year Project)
 
 A full-stack fake news detection system: a machine-learning classifier trained on
 real-world labeled news data, served through a Flask REST API, with a polished
